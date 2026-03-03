@@ -7,7 +7,7 @@ import LoginPage from '@/pages/LoginPage'
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
+      <AuthProvider apiUrl={import.meta.env.VITE_API_URL}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
