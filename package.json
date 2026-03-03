@@ -11,6 +11,10 @@
       "types": "./dist/index.d.ts"
     }
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fcpenet/turso-auth"
+  },
   "files": ["dist"],
   "scripts": {
     "build": "tsc -b && vite build",
