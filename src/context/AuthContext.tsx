@@ -9,13 +9,18 @@ interface AuthContextValue {
   logout: () => void
 }
 
+interface AuthProviderProps {
+  apiUrl: string
+  children: ReactNode
+}
+
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ apiUrl, children }: AuthProviderProps) {
   const [apiKey, setApiKey] = useState<string | null>(() => localStorage.getItem(STORAGE_KEY))
 
   const login = useCallback(async (email: string, password: string) => {
-    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/login`, { // ✏️ endpoint
+    const res = await fetch(`${apiUrl}/api/users/login`, { // ✏️ endpoint
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }),
@@ -30,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // POST-LOGIN SIDE EFFECTS ✏️
     // e.g. fetch user profile, org info, etc.
-  }, [])
+  }, [apiUrl])
 
   const logout = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY)

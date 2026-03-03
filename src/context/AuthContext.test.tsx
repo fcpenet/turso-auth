@@ -19,18 +19,18 @@ afterEach(() => localStorage.clear())
 describe('AuthContext', () => {
   it('reads apiKey from localStorage on mount', () => {
     localStorage.setItem('apiKey', 'stored-key')
-    render(<AuthProvider><Consumer /></AuthProvider>)
+    render(<AuthProvider apiUrl="https://api.example.com"><Consumer /></AuthProvider>)
     expect(screen.getByTestId('key')).toHaveTextContent('stored-key')
   })
 
   it('shows logged-out when localStorage has no key', () => {
-    render(<AuthProvider><Consumer /></AuthProvider>)
+    render(<AuthProvider apiUrl="https://api.example.com"><Consumer /></AuthProvider>)
     expect(screen.getByTestId('key')).toHaveTextContent('logged-out')
   })
 
   it('logs out and clears localStorage when auth:unauthorized event fires', async () => {
     localStorage.setItem('apiKey', 'stored-key')
-    render(<AuthProvider><Consumer /></AuthProvider>)
+    render(<AuthProvider apiUrl="https://api.example.com"><Consumer /></AuthProvider>)
     expect(screen.getByTestId('key')).toHaveTextContent('stored-key')
 
     await act(async () => {

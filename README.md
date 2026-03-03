@@ -27,7 +27,7 @@ import Dashboard from './pages/Dashboard'
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
+      <AuthProvider apiUrl={import.meta.env.VITE_API_URL}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
@@ -49,7 +49,13 @@ export default function App() {
 VITE_API_URL=https://your-backend.example.com
 ```
 
-The login request is sent to `POST ${VITE_API_URL}/api/users/login` and expects `{ api_key: string }` in the response.
+Pass it to `AuthProvider` via the `apiUrl` prop (resolved by **your** app's build, not the library):
+
+```tsx
+<AuthProvider apiUrl={import.meta.env.VITE_API_URL}>
+```
+
+The login request is sent to `POST {apiUrl}/api/users/login` and expects `{ api_key: string }` in the response.
 
 ## Usage
 
@@ -126,7 +132,7 @@ The library is intentionally minimal. To change defaults, fork the source or wra
 
 | What to change | Where in source |
 |---|---|
-| Login endpoint path | `src/context/AuthContext.tsx` → `login()` fetch path |
+| Login endpoint path | `src/context/AuthContext.tsx` → `login()` fetch path (base URL is the `apiUrl` prop) |
 | Response field name (`api_key`) | `src/context/AuthContext.tsx` → `login()` destructure |
 | `localStorage` key name (`apiKey`) | `src/context/AuthContext.tsx` → `STORAGE_KEY` |
 | Post-login redirect | `src/pages/LoginPage.tsx` → `navigate(...)` |
